@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      background:linear-gradient(180deg,#fff6f9,#ffeef3);
+      font-family:Arial,sans-serif;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .card{
+      background:white;
+      padding:32px;
+      border-radius:18px;
+      box-shadow:0 12px 30px rgba(0,0,0,.12);
+      text-align:center;
+      max-width:350px;
+      width:90%;
+      animation:fadeIn 1s ease;
+      z-index:2;
+    }
+
+    h1{
+      font-size:22px;
+      color:#444;
+      margin-bottom:10px;
+    }
+
+    p{
+      color:#666;
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    input{
+      width:200px;
+      padding:10px;
+      margin-top:18px;
+      border:1px solid #ccc;
+      border-radius:10px;
+      text-align:center;
+      font-size:16px;
+      outline:none;
+    }
+
+    button{
+      margin-top:20px;
+      padding:10px 22px;
+      border:none;
+      border-radius:20px;
+      background:#f7b7c8;
+      color:white;
+      font-size:14px;
+      cursor:pointer;
+      transition:.2s;
+    }
+
+    button:hover{
+      background:#f39db5;
+      transform:scale(1.05);
+    }
+
+    .message{
+      display:none;
+      margin-top:22px;
+      text-align:left;
+      animation:fadeIn 1s ease;
+    }
+
+    .error{
+      color:red;
+      margin-top:10px;
+      display:none;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(10px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .heart{
+      position:absolute;
+      bottom:-20px;
+      font-size:18px;
+      color:#f7b7c8;
+      animation:floatUp linear infinite;
+      opacity:.8;
+      pointer-events:none;
+    }
+
+    @keyframes floatUp{
+      from{
+        transform:translateY(0);
+        opacity:.8;
+      }
+      to{
+        transform:translateY(-110vh);
+        opacity:0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Passcode Screen -->
+  <div class="card" id="lockScreen">
+    <h1>🔒 Enter Passcode</h1>
+    <p>Please enter the passcode to continue.</p>
+    <p>HINT: your birthday po</p>
+
+    <input
+      type="password"
+      id="passcode"
+      maxlength="4"
+      placeholder="Passcode"
+    >
+
+    <br>
+
+    <button onclick="checkPasscode()">Unlock</button>
+
+    <p class="error" id="error">Incorrect passcode.</p>
+  </div>
+
+  <!-- Birthday Card -->
+  <div class="card" id="mainCard" style="display:none;">
+
+    <h1>hi… Apple...</h1>
+
+    <p>Happy Birthday 🎂</p>
+
+    <button onclick="showMessage()">Click here po</button>
+
+    <div class="message" id="msg">
+
+      <p>
+        Malayo na ang narating mo. Alam kong may mga araw na gusto mo nang sumuko,
+        mga panahong tila sobrang bigat ng lahat. Pero pinili mo pa ring magpatuloy.
+        <br><br>
+
+        Hindi naging madali, alam ko. Ang mga tahimik na laban na hindi mo
+        naikuwento, ang mga pagdududang ikaw lang ang nakakaalam. At gayon pa man,
+        nalampasan mo ang lahat ng iyon.
+        <br><br>
+
+        Sobrang proud ako sa’yo. Hindi lang dahil sa mga naabot mo,
+        kundi dahil sa bawat pagkakataong bumagsak ka at pinili mong bumangon muli.
+        <br><br>
+
+        Sa tuwing nakikita kitang ngumiti, nakikita ko ang tapang.
+        Nakikita ko ang pusong piniling umasa,
+        kahit mas madali sanang tumigil na lang sa paniniwala.
+        <br><br>
+
+        Kaya kapag ngumiti ka ngayon, tandaan mo ito:
+        nakikita ko ang lahat ng pinagdaanan mo.
+        At habang tinitingnan kita ngayon,
+        nakikita ko ang isang taong napakalaki na ng ipinagbago at paglago,
+        at hindi ko maipaliwanag kung gaano ako kaproud sa’yo.
+
+        <br><br>
+
+        💖 Happy Birthday, Apple.
+      </p>
+
+    </div>
+
+  </div>
+
+  <script>
+    // PASSCODE
+    const correctPasscode = "0302";
+
+    function checkPasscode() {
+      const input = document.getElementById("passcode").value;
+
+      if (input === correctPasscode) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainCard").style.display = "block";
+      } else {
+        document.getElementById("error").style.display = "block";
+        document.getElementById("passcode").value = "";
+      }
+    }
+
+    // Press Enter to unlock
+    document.getElementById("passcode").addEventListener("keypress", function(e){
+      if(e.key === "Enter"){
+        checkPasscode();
+      }
+    });
+
+    // Show birthday message
+    function showMessage(){
+      document.getElementById("msg").style.display = "block";
+    }
+
+    // Floating Hearts
+    function createHeart(){
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random()*100 + "vw";
+      heart.style.animationDuration = (4 + Math.random()*3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(()=>{
+        heart.remove();
+      },7000);
+    }
+
+    setInterval(createHeart,500);
+  </script>
+
+</body>
+</html>
